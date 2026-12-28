@@ -5,174 +5,642 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lista do Sítio 🛒</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f5f2;color:#24352b;font-family:Arial,sans-serif}
-header{background:#245c40;color:white;padding:28px 18px;text-align:center}
-header h1{margin:0 0 8px}
-header p{margin:0;color:#e0eee4}
-main{max-width:760px;margin:20px auto;padding:0 14px}
-.card{background:white;border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 9px #0000000c}
-.progress{height:12px;background:#e6ece7;border-radius:20px;overflow:hidden;margin:12px 0}
-#bar{height:100%;width:0;background:#329663;transition:.2s}
-.stats{display:flex;justify-content:space-between;font-size:14px;color:#526458}
-h2{font-size:18px;margin:0 0 12px}
-.item{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid #edf0ed}
-.item:last-child{border:0}
-.item input{width:20px;height:20px;accent-color:#278653;flex-shrink:0}
-.item span{flex:1}
-.item.done span{text-decoration:line-through;color:#89958c}
-.qty{color:#64746a;font-size:13px;white-space:nowrap}
-button{border:0;border-radius:9px;padding:11px 14px;background:#245c40;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#e8eee9;color:#245c40}
-button:active{opacity:.8}
-.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-.filters button.active{background:#245c40;color:white}
-.filters button{background:#e8eee9;color:#245c40}
-form{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-input,select{min-width:0;padding:12px;border:1px solid #d5ded7;border-radius:9px;font-size:15px}
-form button{grid-column:1/-1}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1}
-footer{text-align:center;color:#7b887f;padding:20px;font-size:12px}
-@media(max-width:450px){.qty{font-size:12px}form{grid-template-columns:1fr}.actions button{flex-basis:100%}}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f5f2;
+    color: #24352b;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #245c40;
+    color: white;
+    padding: 28px 18px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
+    color: #e0eee4;
+}
+
+main {
+    max-width: 760px;
+    margin: 20px auto;
+    padding: 0 14px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 9px #0000000c;
+}
+
+.progress {
+    height: 12px;
+    background: #e6ece7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+#bar {
+    height: 100%;
+    width: 0;
+    background: #329663;
+    transition: .2s;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #526458;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 0 0 12px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 2px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.item:last-child {
+    border: 0;
+}
+
+.item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #278653;
+    flex-shrink: 0;
+}
+
+.item span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.item.done span {
+    text-decoration: line-through;
+    color: #89958c;
+}
+
+.qty {
+    color: #64746a;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 14px;
+    background: #245c40;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    opacity: .8;
+}
+
+button.secondary {
+    background: #e8eee9;
+    color: #245c40;
+}
+
+button.edit-btn {
+    background: #e8eee9;
+    color: #245c40;
+    padding: 7px 9px;
+    font-size: 12px;
+}
+
+button.delete-btn {
+    background: #fbe9e7;
+    color: #b33a2e;
+    padding: 7px 9px;
+    font-size: 12px;
+}
+
+.filters {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.filters button {
+    background: #e8eee9;
+    color: #245c40;
+}
+
+.filters button.active {
+    background: #245c40;
+    color: white;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+input, select {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d5ded7;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+form button {
+    grid-column: 1 / -1;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    flex: 1;
+}
+
+footer {
+    text-align: center;
+    color: #7b887f;
+    padding: 20px;
+    font-size: 12px;
+}
+
+@media(max-width: 520px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .item {
+        flex-wrap: wrap;
+    }
+
+    .item span {
+        min-width: 100px;
+    }
+
+    .qty {
+        margin-left: 29px;
+    }
+
+    .actions button {
+        flex-basis: 100%;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🛒 Lista do Sítio</h1>
-<p>Réveillon • 31/12 a 02/01 • 8 pessoas</p>
+    <h1>🛒 Lista do Sítio</h1>
+    <p>Réveillon • 31/12 a 02/01 • 8 pessoas</p>
 </header>
+
 <main>
+
 <section class="card">
-<div class="stats"><strong id="count">0 de 0 itens comprados</strong><strong id="percent">0%</strong></div>
-<div class="progress"><div id="bar"></div></div>
-<div class="filters">
-<button class="active" data-filter="all">Todos</button>
-<button data-filter="pending">Pendentes</button>
-<button data-filter="done">Comprados</button>
-</div>
+    <div class="stats">
+        <strong id="count">0 de 0 itens comprados</strong>
+        <strong id="percent">0%</strong>
+    </div>
+
+    <div class="progress">
+        <div id="bar"></div>
+    </div>
+
+    <div class="filters">
+        <button class="active" data-filter="all">Todos</button>
+        <button data-filter="pending">Pendentes</button>
+        <button data-filter="done">Comprados</button>
+    </div>
 </section>
+
 <div id="list"></div>
+
 <section class="card">
-<h2>➕ Adicionar produto</h2>
-<form id="addForm">
-<input id="name" placeholder="Nome do produto" required>
-<input id="quantity" placeholder="Quantidade (ex.: 2 kg)" required>
-<select id="category">
-<option>Alimentação</option>
-<option>Café da manhã e lanches</option>
-<option>Bebidas</option>
-<option>Temperos e cozinha</option>
-<option>Limpeza e higiene</option>
-<option>Outros</option>
-</select>
-<button type="submit">Adicionar à lista</button>
-</form>
+    <h2>➕ Adicionar produto</h2>
+
+    <form id="addForm">
+        <input id="name" placeholder="Nome do produto" required>
+        <input id="quantity" placeholder="Quantidade (ex.: 2 kg)" required>
+
+        <select id="category">
+            <option>Alimentação</option>
+            <option>Café da manhã e lanches</option>
+            <option>Bebidas</option>
+            <option>Temperos e cozinha</option>
+            <option>Limpeza e higiene</option>
+            <option>Outros</option>
+        </select>
+
+        <button type="submit">Adicionar à lista</button>
+    </form>
 </section>
+
 <section class="card">
-<h2>📤 Compartilhar lista</h2>
-<p style="color:#64746a;font-size:14px">Compartilhe os produtos e suas quantidades pelo WhatsApp ou copie a lista completa.</p>
-<div class="actions">
-<button onclick="shareList()">Compartilhar</button>
-<button class="secondary" onclick="copyList()">Copiar lista</button>
-<button class="secondary" onclick="resetList()">Desmarcar tudo</button>
-</div>
+    <h2>📤 Compartilhar lista</h2>
+
+    <p style="color:#64746a;font-size:14px">
+        Compartilhe os produtos e suas quantidades pelo WhatsApp
+        ou copie a lista completa.
+    </p>
+
+    <div class="actions">
+        <button onclick="shareList()">Compartilhar</button>
+        <button class="secondary" onclick="copyList()">Copiar lista</button>
+        <button class="secondary" onclick="resetList()">Desmarcar tudo</button>
+    </div>
 </section>
+
 </main>
-<footer>Lista do Sítio • Os itens marcados ficam salvos neste dispositivo.</footer>
+
+<footer>
+    Lista do Sítio • Alterações salvas neste navegador.
+</footer>
+
 <script>
+
 const initial = {
-"Alimentação":[
-["Arroz","2 kg"],["Farofa","1 kg"],["Macarrão","1 kg"],["Molho de tomate","4 sachês"],["Tomate","2 kg"],["Cebola","1 kg"],["Pimentão","2 unidades"],["Alho","2 cabeças"],["Cheiro-verde","2 maços"],["Batata","2 kg"],["Cenoura","1 kg"],["Alface","2 pés"],["Milho verde","2 latas"],["Ervilha","2 latas"],["Maionese","1 pote"],["Azeitona","1 vidro"],["Batata palha","1 pacote"]
-],
-"Café da manhã e lanches":[
-["Pão francês","30 unidades"],["Pão de forma","2 pacotes"],["Presunto","500 g"],["Muçarela","500 g"],["Manteiga","500 g"],["Requeijão","1 pote"],["Ovos","20 unidades"],["Café","500 g"],["Açúcar","1 kg"],["Biscoitos","4 pacotes"]
-],
-"Bebidas":[
-["Água","20 litros"],["Refrigerante","8 litros"],["Suco","4 litros"]
-],
-"Temperos e cozinha":[
-["Óleo","1 garrafa"],["Vinagre","1 frasco"],["Sal refinado","1 pacote"],["Limão","1 kg"],["Papel-toalha","2 rolos"],["Guardanapos","2 pacotes"]
-],
-"Limpeza e higiene":[
-["Detergente","2 unidades"],["Esponja","2 unidades"],["Saco de lixo","1 rolo"],["Desinfetante","1 unidade"],["Água sanitária","1 unidade"],["Papel higiênico","12 rolos"]
-]
+    "Alimentação": [
+        ["Arroz","2 kg"],
+        ["Farofa","1 kg"],
+        ["Macarrão","1 kg"],
+        ["Molho de tomate","4 sachês"],
+        ["Tomate","2 kg"],
+        ["Cebola","1 kg"],
+        ["Pimentão","2 unidades"],
+        ["Alho","2 cabeças"],
+        ["Cheiro-verde","2 maços"],
+        ["Batata","2 kg"],
+        ["Cenoura","1 kg"],
+        ["Alface","2 pés"],
+        ["Milho verde","2 latas"],
+        ["Ervilha","2 latas"],
+        ["Maionese","1 pote"],
+        ["Azeitona","1 vidro"],
+        ["Batata palha","1 pacote"]
+    ],
+
+    "Café da manhã e lanches": [
+        ["Pão francês","30 unidades"],
+        ["Pão de forma","2 pacotes"],
+        ["Presunto","500 g"],
+        ["Muçarela","500 g"],
+        ["Manteiga","500 g"],
+        ["Requeijão","1 pote"],
+        ["Ovos","20 unidades"],
+        ["Café","500 g"],
+        ["Açúcar","1 kg"],
+        ["Biscoitos","4 pacotes"]
+    ],
+
+    "Bebidas": [
+        ["Água","20 litros"],
+        ["Refrigerante","8 litros"],
+        ["Suco","4 litros"]
+    ],
+
+    "Temperos e cozinha": [
+        ["Óleo","1 garrafa"],
+        ["Vinagre","1 frasco"],
+        ["Sal refinado","1 pacote"],
+        ["Limão","1 kg"],
+        ["Papel-toalha","2 rolos"],
+        ["Guardanapos","2 pacotes"]
+    ],
+
+    "Limpeza e higiene": [
+        ["Detergente","2 unidades"],
+        ["Esponja","2 unidades"],
+        ["Saco de lixo","1 rolo"],
+        ["Desinfetante","1 unidade"],
+        ["Água sanitária","1 unidade"],
+        ["Papel higiênico","12 rolos"]
+    ]
 };
-const key="listaSitioReveillon";
+
+const key = "listaSitioReveillon";
+
 let items;
-try{items=JSON.parse(localStorage.getItem(key))||null}catch(e){items=null}
-if(!Array.isArray(items)||!items.length){
-items=Object.entries(initial).flatMap(([category,products])=>products.map(([name,qty])=>({name,qty,category,done:false})));
+
+try {
+    items = JSON.parse(localStorage.getItem(key)) || null;
+} catch(e) {
+    items = null;
 }
-let filter="all";
-function save(){localStorage.setItem(key,JSON.stringify(items))}
-function render(){
-const list=document.getElementById("list");
-list.innerHTML="";
-const categories=[...new Set(items.map(i=>i.category))];
-categories.forEach(category=>{
-const visible=items.filter(i=>i.category===category&&(filter==="all"||(filter==="done"&&i.done)||(filter==="pending"&&!i.done)));
-if(!visible.length)return;
-const section=document.createElement("section");section.className="card";
-const heading=document.createElement("h2");heading.textContent=category;section.appendChild(heading);
-visible.forEach(item=>{
-const index=items.indexOf(item);
-const row=document.createElement("label");row.className="item"+(item.done?" done":"");
-const checkbox=document.createElement("input");checkbox.type="checkbox";checkbox.checked=item.done;
-checkbox.addEventListener("change",()=>{items[index].done=checkbox.checked;save();render()});
-const name=document.createElement("span");name.textContent=item.name;
-const qty=document.createElement("small");qty.className="qty";qty.textContent=item.qty;
-row.append(checkbox,name,qty);section.appendChild(row);
-});
-list.appendChild(section);
-});
-const done=items.filter(i=>i.done).length;
-const total=items.length;
-document.getElementById("count").textContent=`${done} de ${total} itens comprados`;
-const percent=total?Math.round(done/total*100):0;
-document.getElementById("percent").textContent=percent+"%";
-document.getElementById("bar").style.width=percent+"%";
+
+if (!Array.isArray(items) || !items.length) {
+    items = Object.entries(initial).flatMap(([category, products]) =>
+        products.map(([name, qty]) => ({
+            name,
+            qty,
+            category,
+            done: false
+        }))
+    );
 }
-document.querySelectorAll(".filters button").forEach(button=>{
-button.addEventListener("click",()=>{
-filter=button.dataset.filter;
-document.querySelectorAll(".filters button").forEach(b=>b.classList.toggle("active",b===button));
+
+let filter = "all";
+
+function save() {
+    localStorage.setItem(key, JSON.stringify(items));
+}
+
+function render() {
+
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+
+    const categories = [...new Set(items.map(i => i.category))];
+
+    categories.forEach(category => {
+
+        const visible = items.filter(i =>
+            i.category === category &&
+            (
+                filter === "all" ||
+                (filter === "done" && i.done) ||
+                (filter === "pending" && !i.done)
+            )
+        );
+
+        if (!visible.length) return;
+
+        const section = document.createElement("section");
+        section.className = "card";
+
+        const heading = document.createElement("h2");
+        heading.textContent = category;
+
+        section.appendChild(heading);
+
+        visible.forEach(item => {
+
+            const index = items.indexOf(item);
+
+            const row = document.createElement("label");
+            row.className = "item" + (item.done ? " done" : "");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = item.done;
+
+            checkbox.addEventListener("change", () => {
+                items[index].done = checkbox.checked;
+                save();
+                render();
+            });
+
+            const name = document.createElement("span");
+            name.textContent = item.name;
+
+            const qty = document.createElement("small");
+            qty.className = "qty";
+            qty.textContent = item.qty;
+
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.textContent = "✏️ Editar";
+            edit.className = "edit-btn";
+
+            edit.addEventListener("click", (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                editItem(index);
+            });
+
+            const del = document.createElement("button");
+            del.type = "button";
+            del.textContent = "🗑️";
+            del.className = "delete-btn";
+            del.title = "Excluir produto";
+
+            del.addEventListener("click", (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                deleteItem(index);
+            });
+
+            row.append(checkbox, name, qty, edit, del);
+            section.appendChild(row);
+
+        });
+
+        list.appendChild(section);
+
+    });
+
+    const done = items.filter(i => i.done).length;
+    const total = items.length;
+
+    document.getElementById("count").textContent =
+        `${done} de ${total} itens comprados`;
+
+    const percent = total ? Math.round(done / total * 100) : 0;
+
+    document.getElementById("percent").textContent = percent + "%";
+    document.getElementById("bar").style.width = percent + "%";
+}
+
+function editItem(index) {
+
+    const item = items[index];
+
+    const newName = prompt("Editar nome do produto:", item.name);
+    if (newName === null) return;
+
+    const newQty = prompt("Editar quantidade:", item.qty);
+    if (newQty === null) return;
+
+    const newCategory = prompt(
+        "Editar categoria:",
+        item.category
+    );
+
+    if (newCategory === null) return;
+
+    if (!newName.trim() || !newQty.trim() || !newCategory.trim()) {
+        alert("Preencha todos os campos.");
+        return;
+    }
+
+    items[index].name = newName.trim();
+    items[index].qty = newQty.trim();
+    items[index].category = newCategory.trim();
+
+    save();
+    render();
+
+    alert("Produto atualizado com sucesso!");
+}
+
+function deleteItem(index) {
+
+    const item = items[index];
+
+    if (confirm(`Deseja excluir "${item.name}" da lista?`)) {
+        items.splice(index, 1);
+        save();
+        render();
+    }
+}
+
+document.getElementById("addForm").addEventListener("submit", e => {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const qty = document.getElementById("quantity").value.trim();
+    const category = document.getElementById("category").value;
+
+    if (!name || !qty) return;
+
+    items.push({
+        name,
+        qty,
+        category,
+        done: false
+    });
+
+    save();
+    e.target.reset();
+    render();
+
+});
+
+document.querySelectorAll(".filters button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filter = button.dataset.filter;
+
+        document.querySelectorAll(".filters button").forEach(b =>
+            b.classList.toggle("active", b === button)
+        );
+
+        render();
+
+    });
+
+});
+
+function listText() {
+
+    return "🛒 LISTA DE COMPRAS — SÍTIO\n" +
+    "Réveillon | 31/12 a 02/01 | 8 pessoas\n\n" +
+
+    [...new Set(items.map(i => i.category))].map(category =>
+        category + "\n" +
+        items
+            .filter(i => i.category === category)
+            .map(i =>
+                (i.done ? "☑ " : "☐ ") +
+                i.name + " — " + i.qty
+            )
+            .join("\n")
+    ).join("\n\n");
+
+}
+
+async function copyList() {
+
+    try {
+        await navigator.clipboard.writeText(listText());
+        alert("Lista copiada!");
+    } catch(e) {
+        fallbackCopy();
+    }
+
+}
+
+function fallbackCopy() {
+
+    const area = document.createElement("textarea");
+
+    area.value = listText();
+
+    document.body.appendChild(area);
+    area.select();
+
+    document.execCommand("copy");
+
+    area.remove();
+
+    alert("Lista copiada!");
+
+}
+
+async function shareList() {
+
+    const text = listText();
+
+    if (navigator.share) {
+
+        try {
+            await navigator.share({
+                title: "Lista do Sítio",
+                text: text
+            });
+        } catch(e) {}
+
+    } else {
+
+        window.open(
+            "https://wa.me/?text=" + encodeURIComponent(text),
+            "_blank"
+        );
+
+    }
+
+}
+
+function resetList() {
+
+    if (confirm("Deseja desmarcar todos os produtos?")) {
+
+        items.forEach(i => i.done = false);
+
+        save();
+        render();
+
+    }
+
+}
+
 render();
-});
-});
-document.getElementById("addForm").addEventListener("submit",e=>{
-e.preventDefault();
-const name=document.getElementById("name").value.trim();
-const qty=document.getElementById("quantity").value.trim();
-const category=document.getElementById("category").value;
-if(!name||!qty)return;
-items.push({name,qty,category,done:false});
-save();e.target.reset();render();
-});
-function listText(){
-return "🛒 LISTA DE COMPRAS — SÍTIO\nRéveillon | 31/12 a 02/01 | 8 pessoas\n\n"+
-[...new Set(items.map(i=>i.category))].map(category=>
-category+"\n"+items.filter(i=>i.category===category).map(i=>(i.done?"☑ ":"☐ ")+i.name+" — "+i.qty).join("\n")
-).join("\n\n");
-}
-async function copyList(){
-try{await navigator.clipboard.writeText(listText());alert("Lista copiada!")}catch(e){fallbackCopy()}
-}
-function fallbackCopy(){
-const area=document.createElement("textarea");area.value=listText();document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();alert("Lista copiada!");
-}
-async function shareList(){
-const text=listText();
-if(navigator.share){try{await navigator.share({title:"Lista do Sítio",text})}catch(e){}}
-else{window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")}
-}
-function resetList(){
-if(confirm("Deseja desmarcar todos os produtos?")){
-items.forEach(i=>i.done=false);save();render();
-}
-}
-render();
+
 </script>
+
 </body>
 </html>
