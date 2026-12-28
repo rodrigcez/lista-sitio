@@ -2,674 +2,1032 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lista do Sítio 🛒</title>
-<style>
-:root {
-  --green: #24734b;
-  --green-dark: #185638;
-  --bg: #f4f7f4;
-  --text: #26332b;
-  --muted: #718078;
-  --border: #e1e9e2;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 20px 14px 40px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-}
-.container { max-width: 720px; margin: auto; }
-header { text-align: center; margin-bottom: 22px; }
-header h1 { margin: 8px 0; font-size: 28px; }
-header p { margin: 0; color: var(--muted); }
-.card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 17px;
-  margin-bottom: 15px;
-  box-shadow: 0 2px 8px #00000008;
-}
-h2 { font-size: 17px; margin: 0 0 13px; }
-input, select, button {
-  font: inherit;
-}
-input, select {
-  width: 100%;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid #d5dfd7;
-  border-radius: 9px;
-  background: white;
-  color: var(--text);
-}
-input:focus, select:focus {
-  outline: 2px solid #b5d9c1;
-  border-color: var(--green);
-}
-button {
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 14px;
-  cursor: pointer;
-  font-weight: 600;
-}
-.primary { background: var(--green); color: white; }
-.primary:hover { background: var(--green-dark); }
-.secondary { background: #edf3ee; color: var(--green-dark); }
-.danger { background: #fff0ef; color: #b43d35; }
-.add-grid {
-  display: grid;
-  grid-template-columns: 1fr 130px;
-  gap: 9px;
-  margin-bottom: 9px;
-}
-.category-row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 10px;
-}
-.category-row select { flex: 1; }
-.category-row button { white-space: nowrap; }
-.add-submit { width: 100%; }
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 14px;
-  margin-bottom: 9px;
-}
-.progress-track {
-  height: 10px;
-  background: #e8eee9;
-  border-radius: 20px;
-  overflow: hidden;
-}
-.progress-fill {
-  height: 100%;
-  width: 0;
-  background: var(--green);
-  transition: width .2s;
-}
-.filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.filters button { flex: 1; min-width: 90px; }
-.filters button.active { background: var(--green); color: white; }
-.category-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--green-dark);
-  padding: 5px 0 9px;
-}
-.item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 0;
-  border-bottom: 1px solid #edf1ed;
-}
-.item:last-child { border-bottom: 0; }
-.item-check {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--green);
-  flex-shrink: 0;
-}
-.item-info { flex: 1; min-width: 0; }
-.item-name { font-size: 15px; overflow-wrap: anywhere; }
-.item-qty { font-size: 13px; color: var(--muted); margin-top: 3px; }
-.item.done .item-name {
-  text-decoration: line-through;
-  color: #9aa59d;
-}
-.item-actions { display: flex; gap: 5px; }
-.icon-btn {
-  padding: 7px 9px;
-  background: #f0f4f1;
-  font-size: 15px;
-}
-.empty { color: var(--muted); text-align: center; padding: 20px 5px; }
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-}
-.actions button { width: 100%; }
-.actions .wide { grid-column: 1 / -1; }
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: #0008;
-  padding: 18px;
-  align-items: center;
-  justify-content: center;
-}
-.modal.open { display: flex; }
-.modal-content {
-  background: white;
-  border-radius: 15px;
-  padding: 20px;
-  width: 100%;
-  max-width: 420px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-.modal-content h2 { margin-bottom: 17px; }
-.modal-content label {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  margin: 12px 0 6px;
-}
-.modal-buttons {
-  display: flex;
-  gap: 8px;
-  margin-top: 18px;
-}
-.modal-buttons button { flex: 1; }
-.modal-category-row {
-  display: flex;
-  gap: 7px;
-}
-.modal-category-row select { flex: 1; }
-@media (max-width: 480px) {
-  body { padding: 14px 10px 30px; }
-  header h1 { font-size: 24px; }
-  .card { padding: 14px; }
-  .add-grid { grid-template-columns: 1fr 105px; }
-  .category-row { flex-wrap: wrap; }
-  .category-row button { flex: 1; }
-  .item-actions { gap: 3px; }
-  .icon-btn { padding: 7px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista do Sítio</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --green: #237a50;
+      --green-dark: #185c3b;
+      --green-light: #e8f5ed;
+      --background: #f4f7f4;
+      --text: #26332b;
+      --muted: #718078;
+      --border: #e2e9e3;
+      --white: #fff;
+      --red: #d94b4b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 20px 14px 45px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #237a50, #155c3b);
+      color: white;
+      padding: 27px 22px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 16px #174b3020;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 27px;
+    }
+
+    header p {
+      margin: 0;
+      opacity: .9;
+      font-size: 14px;
+    }
+
+    .connection {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 15px;
+      font-size: 12px;
+      opacity: .95;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffd36a;
+    }
+
+    .dot.online { background: #72e6a0; }
+    .dot.offline { background: #ff7777; }
+
+    .progress-card, .toolbar, .category, .add-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 15px;
+    }
+
+    .progress-card {
+      padding: 17px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 11px;
+      font-size: 14px;
+    }
+
+    .progress-number {
+      font-weight: bold;
+      color: var(--green);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #e9eee9;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--green);
+      border-radius: 20px;
+      transition: width .25s;
+    }
+
+    .toolbar {
+      padding: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 9px;
+      padding: 10px 13px;
+      transition: .15s;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .filter-btn {
+      background: #f0f3f0;
+      color: #536158;
+    }
+
+    .filter-btn.active {
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    .action-btn {
+      background: var(--green);
+      color: white;
+    }
+
+    .action-btn:hover { background: var(--green-dark); }
+
+    .secondary-btn {
+      background: #edf2ed;
+      color: #405148;
+    }
+
+    .danger-btn {
+      background: #fff0f0;
+      color: var(--red);
+    }
+
+    .category {
+      overflow: hidden;
+    }
+
+    .category-header {
+      background: #f0f6f1;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--green-dark);
+    }
+
+    .category-count {
+      font-size: 12px;
+      font-weight: normal;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 14px;
+      border-top: 1px solid #edf0ed;
+      min-height: 58px;
+    }
+
+    .item:first-child { border-top: 0; }
+
+    .item input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .item-quantity {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .item.purchased .item-name {
+      text-decoration: line-through;
+      color: #9ba59e;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: transparent;
+      color: #69786e;
+      padding: 7px;
+      font-size: 16px;
+    }
+
+    .icon-btn:hover { background: #f0f3f0; }
+
+    .add-card {
+      padding: 16px;
+    }
+
+    .add-card h2 {
+      margin: 0 0 13px;
+      font-size: 17px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 12px;
+      color: #59675e;
+      font-weight: 600;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      border: 1px solid #dce5dd;
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 14px;
+      color: var(--text);
+      background: white;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px #237a5018;
+    }
+
+    .category-add {
+      display: flex;
+      gap: 7px;
+    }
+
+    .category-add input { flex: 1; min-width: 0; }
+
+    .empty {
+      text-align: center;
+      padding: 30px 15px;
+      color: var(--muted);
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .empty strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      margin-top: 22px;
+      line-height: 1.6;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #15251dcc;
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 15px 45px #0003;
+    }
+
+    .modal h2 {
+      margin: 0 0 18px;
+      font-size: 19px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .modal-actions button { flex: 1; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 20px);
+      background: #26372d;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+      z-index: 200;
+      max-width: calc(100% - 30px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted);
+    }
+
+    @media(max-width: 480px) {
+      body { padding: 12px 10px 30px; }
+      header { padding: 23px 18px; }
+      header h1 { font-size: 24px; }
+      .toolbar { gap: 6px; }
+      .filter-btn { padding: 9px 10px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .item { padding: 12px 10px; gap: 8px; }
+      .icon-btn { padding: 6px; }
+    }
+  </style>
 </head>
+
 <body>
 <div class="container">
 
-<header>
-  <h1>🛒 Lista do Sítio</h1>
-  <p>Réveillon • 31/12 a 02/01 • 8 pessoas</p>
-</header>
-
-<section class="card">
-  <h2>➕ Adicionar produto</h2>
-  <form id="addForm">
-    <div class="add-grid">
-      <input id="newName" placeholder="Nome do produto" required>
-      <input id="newQty" placeholder="Quantidade" required>
+  <header>
+    <h1>🛒 Lista do Sítio</h1>
+    <p>Réveillon • 31/12 a 02/01 • 8 pessoas</p>
+    <div class="connection">
+      <span class="dot" id="connectionDot"></span>
+      <span id="connectionText">Conectando ao banco de dados...</span>
     </div>
-    <div class="category-row">
-      <select id="newCategory"></select>
-      <button type="button" class="secondary" onclick="addCategory('newCategory')">＋ Nova categoria</button>
+  </header>
+
+  <section class="progress-card">
+    <div class="progress-top">
+      <span>Progresso das compras</span>
+      <span class="progress-number" id="progressText">0 de 0 itens</span>
     </div>
-    <button class="primary add-submit" type="submit">Adicionar à lista</button>
-  </form>
-</section>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
 
-<section class="card">
-  <div class="progress-info">
-    <strong>Progresso das compras</strong>
-    <span id="progressText">0 de 0 itens</span>
+  <div class="toolbar">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="pending">Pendentes</button>
+    <button class="filter-btn" data-filter="done">Comprados</button>
+    <span style="flex:1"></span>
+    <button class="secondary-btn" id="shareBtn">📲 Compartilhar</button>
+    <button class="secondary-btn" id="copyBtn">📋 Copiar</button>
   </div>
-  <div class="progress-track">
-    <div class="progress-fill" id="progressFill"></div>
-  </div>
-</section>
 
-<section class="card">
-  <h2>📋 Visualizar lista</h2>
-  <div class="filters">
-    <button class="secondary active" data-filter="all">Todos</button>
-    <button class="secondary" data-filter="pending">Pendentes</button>
-    <button class="secondary" data-filter="done">Comprados</button>
+  <div id="list">
+    <div class="loading">Carregando lista...</div>
   </div>
-</section>
 
-<div id="list"></div>
+  <section class="add-card">
+    <h2>➕ Adicionar produto</h2>
 
-<section class="card">
-  <h2>⚙️ Ações da lista</h2>
-  <div class="actions">
-    <button class="primary" onclick="shareList()">📲 Compartilhar</button>
-    <button class="secondary" onclick="copyList()">📋 Copiar lista</button>
-    <button class="secondary wide" onclick="resetChecks()">↻ Desmarcar todos os itens</button>
+    <form id="addForm">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="newName">Nome do produto</label>
+          <input type="text" id="newName" placeholder="Ex.: Leite" required>
+        </div>
+
+        <div class="field">
+          <label for="newQuantity">Quantidade</label>
+          <input type="text" id="newQuantity" placeholder="Ex.: 2 litros">
+        </div>
+
+        <div class="field">
+          <label for="newCategory">Categoria</label>
+          <select id="newCategory" required></select>
+        </div>
+      </div>
+
+      <button type="submit" class="action-btn" id="addBtn" style="width:100%">
+        Adicionar produto
+      </button>
+    </form>
+
+    <div style="border-top:1px solid var(--border);margin-top:17px;padding-top:15px">
+      <label for="newCategoryName">Criar uma nova categoria</label>
+      <div class="category-add" style="margin-top:7px">
+        <input type="text" id="newCategoryName" placeholder="Nome da categoria">
+        <button class="action-btn" type="button" id="addCategoryBtn">Criar</button>
+      </div>
+    </div>
+  </section>
+
+  <div style="text-align:center;margin-top:12px">
+    <button class="danger-btn" id="resetBtn">↻ Desmarcar todos os produtos</button>
   </div>
-</section>
+
+  <div class="footer">
+    Lista compartilhada e sincronizada automaticamente.<br>
+    As alterações feitas por qualquer participante aparecem para todos.
+  </div>
 
 </div>
 
-<div class="modal" id="editModal">
-  <div class="modal-content">
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
     <h2>✏️ Editar produto</h2>
 
-    <label for="editName">Nome do produto</label>
-    <input id="editName" required>
+    <form id="editForm">
+      <div class="field">
+        <label for="editName">Nome do produto</label>
+        <input type="text" id="editName" required>
+      </div>
 
-    <label for="editQty">Quantidade</label>
-    <input id="editQty" required>
+      <div class="field">
+        <label for="editQuantity">Quantidade</label>
+        <input type="text" id="editQuantity">
+      </div>
 
-    <label for="editCategory">Categoria</label>
-    <div class="modal-category-row">
-      <select id="editCategory"></select>
-      <button type="button" class="secondary" onclick="addCategory('editCategory')">＋</button>
-    </div>
+      <div class="field">
+        <label for="editCategory">Categoria</label>
+        <select id="editCategory" required></select>
+      </div>
 
-    <div class="modal-buttons">
-      <button class="secondary" onclick="closeModal()">Cancelar</button>
-      <button class="primary" onclick="saveEdit()">Salvar alterações</button>
-    </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="cancelEdit">Cancelar</button>
+        <button type="submit" class="action-btn">Salvar alterações</button>
+      </div>
+    </form>
   </div>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
-const STORAGE_ITEMS = "listaSitioReveillon";
-const STORAGE_CATEGORIES = "listaSitioCategorias";
+  // CONFIGURAÇÃO DO SUPABASE
+  const SUPABASE_URL = "https://aasjnwngthlrcorrrxjx.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_WfmjqmQXoK9-wdWz_k97yg_diV75x4E";
 
-const initialCategories = [
-  "Alimentação",
-  "Café da manhã e lanches",
-  "Bebidas",
-  "Temperos e cozinha",
-  "Limpeza e higiene",
-  "Outros"
-];
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const initialItems = [
-  ["Arroz", "2 kg", "Alimentação"],
-  ["Farofa", "1 kg", "Alimentação"],
-  ["Macarrão", "1 kg", "Alimentação"],
-  ["Molho de tomate", "4 sachês", "Alimentação"],
-  ["Tomate", "2 kg", "Alimentação"],
-  ["Cebola", "1 kg", "Alimentação"],
-  ["Pimentão", "2 unidades", "Alimentação"],
-  ["Alho", "2 cabeças", "Alimentação"],
-  ["Cheiro-verde", "2 maços", "Alimentação"],
-  ["Batata", "2 kg", "Alimentação"],
-  ["Cenoura", "1 kg", "Alimentação"],
-  ["Alface", "2 pés", "Alimentação"],
-  ["Milho verde", "2 latas", "Alimentação"],
-  ["Ervilha", "2 latas", "Alimentação"],
-  ["Maionese", "1 pote", "Alimentação"],
-  ["Azeitona", "1 vidro", "Alimentação"],
-  ["Batata palha", "1 pacote", "Alimentação"],
+  const defaultItems = [
+    ["Arroz", "2 kg", "Alimentação"],
+    ["Farofa", "1 kg", "Alimentação"],
+    ["Macarrão", "1 kg", "Alimentação"],
+    ["Molho de tomate", "4 sachês", "Alimentação"],
+    ["Tomate", "2 kg", "Alimentação"],
+    ["Cebola", "1 kg", "Alimentação"],
+    ["Pimentão", "2 unidades", "Alimentação"],
+    ["Alho", "2 cabeças", "Alimentação"],
+    ["Cheiro-verde", "2 maços", "Alimentação"],
+    ["Batata", "2 kg", "Alimentação"],
+    ["Cenoura", "1 kg", "Alimentação"],
+    ["Alface", "2 pés", "Alimentação"],
+    ["Milho verde", "2 latas", "Alimentação"],
+    ["Ervilha", "2 latas", "Alimentação"],
+    ["Maionese", "1 pote", "Alimentação"],
+    ["Azeitona", "1 vidro", "Alimentação"],
+    ["Batata palha", "1 pacote", "Alimentação"],
 
-  ["Pão francês", "30 unidades", "Café da manhã e lanches"],
-  ["Pão de forma", "2 pacotes", "Café da manhã e lanches"],
-  ["Presunto", "500 g", "Café da manhã e lanches"],
-  ["Muçarela", "500 g", "Café da manhã e lanches"],
-  ["Manteiga", "500 g", "Café da manhã e lanches"],
-  ["Requeijão", "1 pote", "Café da manhã e lanches"],
-  ["Ovos", "20 unidades", "Café da manhã e lanches"],
-  ["Café", "500 g", "Café da manhã e lanches"],
-  ["Açúcar", "1 kg", "Café da manhã e lanches"],
-  ["Biscoitos", "4 pacotes", "Café da manhã e lanches"],
+    ["Pão francês", "30 unidades", "Café da manhã e lanches"],
+    ["Pão de forma", "2 pacotes", "Café da manhã e lanches"],
+    ["Presunto", "500 g", "Café da manhã e lanches"],
+    ["Muçarela", "500 g", "Café da manhã e lanches"],
+    ["Manteiga", "500 g", "Café da manhã e lanches"],
+    ["Requeijão", "1 pote", "Café da manhã e lanches"],
+    ["Ovos", "20 unidades", "Café da manhã e lanches"],
+    ["Café", "500 g", "Café da manhã e lanches"],
+    ["Açúcar", "1 kg", "Café da manhã e lanches"],
+    ["Biscoitos", "4 pacotes", "Café da manhã e lanches"],
 
-  ["Água", "20 litros", "Bebidas"],
-  ["Refrigerante", "8 litros", "Bebidas"],
-  ["Suco", "4 litros", "Bebidas"],
+    ["Água", "20 litros", "Bebidas"],
+    ["Refrigerante", "8 litros", "Bebidas"],
+    ["Suco", "4 litros", "Bebidas"],
 
-  ["Óleo", "1 garrafa", "Temperos e cozinha"],
-  ["Vinagre", "1 frasco", "Temperos e cozinha"],
-  ["Sal refinado", "1 pacote", "Temperos e cozinha"],
-  ["Limão", "1 kg", "Temperos e cozinha"],
-  ["Papel-toalha", "2 rolos", "Temperos e cozinha"],
-  ["Guardanapos", "2 pacotes", "Temperos e cozinha"],
+    ["Óleo", "1 garrafa", "Temperos e cozinha"],
+    ["Vinagre", "1 frasco", "Temperos e cozinha"],
+    ["Sal refinado", "1 pacote", "Temperos e cozinha"],
+    ["Limão", "1 kg", "Temperos e cozinha"],
+    ["Papel-toalha", "2 rolos", "Temperos e cozinha"],
+    ["Guardanapos", "2 pacotes", "Temperos e cozinha"],
 
-  ["Detergente", "2 unidades", "Limpeza e higiene"],
-  ["Esponja", "2 unidades", "Limpeza e higiene"],
-  ["Saco de lixo", "1 rolo", "Limpeza e higiene"],
-  ["Desinfetante", "1 unidade", "Limpeza e higiene"],
-  ["Água sanitária", "1 unidade", "Limpeza e higiene"],
-  ["Papel higiênico", "12 rolos", "Limpeza e higiene"]
-];
+    ["Detergente", "2 unidades", "Limpeza e higiene"],
+    ["Esponja", "2 unidades", "Limpeza e higiene"],
+    ["Saco de lixo", "1 rolo", "Limpeza e higiene"],
+    ["Desinfetante", "1 unidade", "Limpeza e higiene"],
+    ["Água sanitária", "1 unidade", "Limpeza e higiene"],
+    ["Papel higiênico", "12 rolos", "Limpeza e higiene"]
+  ];
 
-function loadItems() {
-  try {
-    const saved = localStorage.getItem(STORAGE_ITEMS);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) return parsed;
+  const defaultCategories = [
+    "Alimentação",
+    "Café da manhã e lanches",
+    "Bebidas",
+    "Temperos e cozinha",
+    "Limpeza e higiene"
+  ];
+
+  let items = [];
+  let categories = [];
+  let currentFilter = "all";
+  let editingId = null;
+  let reloadTimer = null;
+  let isReady = false;
+
+  const $ = id => document.getElementById(id);
+
+  function toast(message) {
+    const el = $("toast");
+    el.textContent = message;
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 2800);
+  }
+
+  function setConnection(online, message) {
+    $("connectionDot").className = "dot " + (online ? "online" : "offline");
+    $("connectionText").textContent = message;
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+
+  async function loadData() {
+    const [itemsResult, categoriesResult] = await Promise.all([
+      db.from("sitio_items").select("*").order("created_at", { ascending: true }),
+      db.from("sitio_categories").select("*").order("created_at", { ascending: true })
+    ]);
+
+    if (itemsResult.error) throw itemsResult.error;
+    if (categoriesResult.error) throw categoriesResult.error;
+
+    items = itemsResult.data || [];
+    categories = categoriesResult.data || [];
+
+    render();
+    updateCategorySelects();
+  }
+
+  async function initializeList() {
+    setConnection(false, "Conectando ao banco de dados...");
+
+    try {
+      const { count, error } = await db
+        .from("sitio_items")
+        .select("id", { count: "exact", head: true });
+
+      if (error) throw error;
+
+      // Se o banco ainda estiver vazio, inserir a lista inicial.
+      if (count === 0) {
+        const categoryRows = defaultCategories.map(name => ({ name }));
+
+        const { error: categoryError } = await db
+          .from("sitio_categories")
+          .upsert(categoryRows, {
+            onConflict: "name",
+            ignoreDuplicates: true
+          });
+
+        if (categoryError) throw categoryError;
+
+        const initialRows = defaultItems.map(([name, quantity, category]) => ({
+          name,
+          quantity,
+          category,
+          purchased: false
+        }));
+
+        const { error: itemError } = await db
+          .from("sitio_items")
+          .insert(initialRows);
+
+        if (itemError) throw itemError;
+      }
+
+      await loadData();
+      isReady = true;
+      setConnection(true, "Conectado • Lista compartilhada");
+
+      subscribeToChanges();
+
+    } catch (error) {
+      console.error(error);
+      setConnection(false, "Erro ao conectar. Verifique as configurações.");
+      $("list").innerHTML =
+        '<div class="empty"><strong>Não foi possível carregar a lista.</strong>' +
+        escapeHTML(error.message) + '</div>';
     }
-  } catch (e) {
-    console.error("Erro ao carregar lista:", e);
   }
 
-  return initialItems.map(([name, qty, category]) => ({
-    name, qty, category, done: false
-  }));
-}
-
-let items = loadItems();
-let categories = loadCategories();
-let currentFilter = "all";
-let editingIndex = null;
-
-function loadCategories() {
-  let saved = [];
-  try {
-    saved = JSON.parse(localStorage.getItem(STORAGE_CATEGORIES)) || [];
-  } catch (e) {}
-
-  const fromItems = items.map(item => item.category);
-  return [...new Set([...initialCategories, ...saved, ...fromItems])];
-}
-
-function saveItems() {
-  localStorage.setItem(STORAGE_ITEMS, JSON.stringify(items));
-}
-
-function saveCategories() {
-  localStorage.setItem(STORAGE_CATEGORIES, JSON.stringify(categories));
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
-
-function refreshCategorySelects() {
-  ["newCategory", "editCategory"].forEach(id => {
-    const select = document.getElementById(id);
-    const previous = select.value;
-
-    select.innerHTML = categories.map(category =>
-      `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`
-    ).join("");
-
-    if (categories.includes(previous)) {
-      select.value = previous;
-    }
-  });
-}
-
-function addCategory(selectId) {
-  const name = prompt("Digite o nome da nova categoria:");
-  if (name === null) return;
-
-  const category = name.trim();
-  if (!category) {
-    alert("Digite um nome para a categoria.");
-    return;
+  function subscribeToChanges() {
+    db.channel("lista-sitio-compartilhada")
+      .on("postgres_changes", {
+        event: "*",
+        schema: "public",
+        table: "sitio_items"
+      }, scheduleReload)
+      .on("postgres_changes", {
+        event: "*",
+        schema: "public",
+        table: "sitio_categories"
+      }, scheduleReload)
+      .subscribe(status => {
+        if (status === "SUBSCRIBED") {
+          setConnection(true, "Conectado • Sincronização ativa");
+        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          setConnection(false, "Conexão instável. Tentando reconectar...");
+        }
+      });
   }
 
-  const existing = categories.find(
-    item => item.toLowerCase() === category.toLowerCase()
-  );
-
-  if (existing) {
-    alert("Essa categoria já existe.");
-    refreshCategorySelects();
-    document.getElementById(selectId).value = existing;
-    return;
+  function scheduleReload() {
+    clearTimeout(reloadTimer);
+    reloadTimer = setTimeout(async () => {
+      try {
+        await loadData();
+      } catch (error) {
+        console.error("Erro na sincronização:", error);
+        setConnection(false, "Falha na sincronização");
+      }
+    }, 300);
   }
 
-  categories.push(category);
-  saveCategories();
-  refreshCategorySelects();
+  function updateCategorySelects() {
+    const selects = [$("newCategory"), $("editCategory")];
 
-  document.getElementById(selectId).value = category;
-}
+    selects.forEach(select => {
+      const previous = select.value;
 
-function render() {
-  const list = document.getElementById("list");
-  list.innerHTML = "";
+      select.innerHTML = categories.map(category =>
+        `<option value="${escapeHTML(category.name)}">${escapeHTML(category.name)}</option>`
+      ).join("");
 
-  const total = items.length;
-  const completed = items.filter(item => item.done).length;
-  const percentage = total ? (completed / total) * 100 : 0;
+      if (categories.some(c => c.name === previous)) {
+        select.value = previous;
+      }
+    });
+  }
 
-  document.getElementById("progressText").textContent =
-    `${completed} de ${total} itens`;
-  document.getElementById("progressFill").style.width =
-    percentage + "%";
+  function render() {
+    const list = $("list");
 
-  const visibleItems = items
-    .map((item, index) => ({ ...item, index }))
-    .filter(item => {
-      if (currentFilter === "pending") return !item.done;
-      if (currentFilter === "done") return item.done;
+    const total = items.length;
+    const purchased = items.filter(item => item.purchased).length;
+    const percentage = total ? Math.round(purchased / total * 100) : 0;
+
+    $("progressText").textContent = `${purchased} de ${total} itens`;
+    $("progressFill").style.width = percentage + "%";
+
+    let filtered = items.filter(item => {
+      if (currentFilter === "pending") return !item.purchased;
+      if (currentFilter === "done") return item.purchased;
       return true;
     });
 
-  const grouped = {};
-  visibleItems.forEach(item => {
-    if (!grouped[item.category]) grouped[item.category] = [];
-    grouped[item.category].push(item);
-  });
+    if (!filtered.length) {
+      list.innerHTML = `
+        <div class="empty">
+          <strong>Nenhum produto encontrado.</strong>
+          Não há itens para mostrar neste filtro.
+        </div>`;
+      return;
+    }
 
-  const orderedCategories = [
-    ...categories.filter(category => grouped[category]),
-    ...Object.keys(grouped).filter(category => !categories.includes(category))
-  ];
+    const categoryNames = [
+      ...categories.map(c => c.name),
+      ...filtered.map(item => item.category)
+    ].filter((name, index, array) => array.indexOf(name) === index);
 
-  if (!visibleItems.length) {
-    list.innerHTML = '<section class="card empty">Nenhum item encontrado.</section>';
-    return;
+    list.innerHTML = categoryNames.map(category => {
+      const group = filtered.filter(item => item.category === category);
+      if (!group.length) return "";
+
+      const done = group.filter(item => item.purchased).length;
+
+      return `
+        <section class="category">
+          <div class="category-header">
+            <span>${escapeHTML(category)}</span>
+            <span class="category-count">${done}/${group.length} comprados</span>
+          </div>
+          ${group.map(item => `
+            <div class="item ${item.purchased ? "purchased" : ""}">
+              <input
+                type="checkbox"
+                ${item.purchased ? "checked" : ""}
+                aria-label="Marcar ${escapeHTML(item.name)} como comprado"
+                onchange="toggleItem('${item.id}', this.checked)"
+              >
+              <div class="item-info">
+                <div class="item-name">${escapeHTML(item.name)}</div>
+                ${item.quantity ? `<div class="item-quantity">${escapeHTML(item.quantity)}</div>` : ""}
+              </div>
+              <div class="item-actions">
+                <button class="icon-btn" title="Editar" onclick="editItem('${item.id}')">✏️</button>
+                <button class="icon-btn" title="Excluir" onclick="deleteItem('${item.id}')">🗑️</button>
+              </div>
+            </div>
+          `).join("")}
+        </section>`;
+    }).join("");
   }
 
-  orderedCategories.forEach(category => {
-    const section = document.createElement("section");
-    section.className = "card";
+  async function addCategory() {
+    const input = $("newCategoryName");
+    const name = input.value.trim();
 
-    const title = document.createElement("div");
-    title.className = "category-title";
-    title.textContent = category;
-    section.appendChild(title);
+    if (!name) {
+      toast("Digite o nome da categoria.");
+      return;
+    }
 
-    grouped[category].forEach(item => {
-      const row = document.createElement("div");
-      row.className = "item" + (item.done ? " done" : "");
+    const existing = categories.find(c => c.name.toLowerCase() === name.toLowerCase());
 
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.className = "item-check";
-      checkbox.checked = item.done;
-      checkbox.addEventListener("change", () => {
-        items[item.index].done = checkbox.checked;
-        saveItems();
-        render();
+    if (existing) {
+      toast("Essa categoria já existe.");
+      input.value = "";
+      $("newCategory").value = existing.name;
+      return;
+    }
+
+    $("addCategoryBtn").disabled = true;
+
+    try {
+      const { data, error } = await db
+        .from("sitio_categories")
+        .insert({ name })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      categories.push(data);
+      updateCategorySelects();
+      $("newCategory").value = data.name;
+      input.value = "";
+      render();
+      toast("Categoria criada e compartilhada!");
+    } catch (error) {
+      toast("Erro ao criar categoria: " + error.message);
+    } finally {
+      $("addCategoryBtn").disabled = false;
+    }
+  }
+
+  async function addItem(event) {
+    event.preventDefault();
+
+    const name = $("newName").value.trim();
+    const quantity = $("newQuantity").value.trim();
+    const category = $("newCategory").value;
+
+    if (!name || !category) {
+      toast("Preencha o nome e a categoria.");
+      return;
+    }
+
+    $("addBtn").disabled = true;
+
+    try {
+      const { error } = await db.from("sitio_items").insert({
+        name,
+        quantity,
+        category,
+        purchased: false
       });
 
-      const info = document.createElement("div");
-      info.className = "item-info";
+      if (error) throw error;
 
-      const name = document.createElement("div");
-      name.className = "item-name";
-      name.textContent = item.name;
-
-      const qty = document.createElement("div");
-      qty.className = "item-qty";
-      qty.textContent = item.qty;
-
-      info.append(name, qty);
-
-      const actions = document.createElement("div");
-      actions.className = "item-actions";
-
-      const edit = document.createElement("button");
-      edit.className = "icon-btn";
-      edit.type = "button";
-      edit.textContent = "✏️";
-      edit.title = "Editar produto";
-      edit.addEventListener("click", () => editItem(item.index));
-
-      const remove = document.createElement("button");
-      remove.className = "icon-btn";
-      remove.type = "button";
-      remove.textContent = "🗑️";
-      remove.title = "Excluir produto";
-      remove.addEventListener("click", () => deleteItem(item.index));
-
-      actions.append(edit, remove);
-      row.append(checkbox, info, actions);
-      section.appendChild(row);
-    });
-
-    list.appendChild(section);
-  });
-}
-
-function editItem(index) {
-  editingIndex = index;
-  const item = items[index];
-
-  refreshCategorySelects();
-  document.getElementById("editName").value = item.name;
-  document.getElementById("editQty").value = item.qty;
-  document.getElementById("editCategory").value = item.category;
-  document.getElementById("editModal").classList.add("open");
-}
-
-function closeModal() {
-  document.getElementById("editModal").classList.remove("open");
-  editingIndex = null;
-}
-
-function saveEdit() {
-  if (editingIndex === null) return;
-
-  const name = document.getElementById("editName").value.trim();
-  const qty = document.getElementById("editQty").value.trim();
-  const category = document.getElementById("editCategory").value;
-
-  if (!name || !qty || !category) {
-    alert("Preencha todos os campos.");
-    return;
-  }
-
-  items[editingIndex].name = name;
-  items[editingIndex].qty = qty;
-  items[editingIndex].category = category;
-
-  saveItems();
-  closeModal();
-  render();
-}
-
-function deleteItem(index) {
-  if (!confirm(`Deseja excluir "${items[index].name}"?`)) return;
-
-  items.splice(index, 1);
-  saveItems();
-  render();
-}
-
-document.getElementById("addForm").addEventListener("submit", event => {
-  event.preventDefault();
-
-  const name = document.getElementById("newName").value.trim();
-  const qty = document.getElementById("newQty").value.trim();
-  const category = document.getElementById("newCategory").value;
-
-  if (!name || !qty || !category) return;
-
-  items.push({ name, qty, category, done: false });
-  saveItems();
-
-  document.getElementById("newName").value = "";
-  document.getElementById("newQty").value = "";
-
-  render();
-});
-
-document.querySelectorAll("[data-filter]").forEach(button => {
-  button.addEventListener("click", () => {
-    currentFilter = button.dataset.filter;
-
-    document.querySelectorAll("[data-filter]").forEach(btn =>
-      btn.classList.toggle("active", btn === button)
-    );
-
-    render();
-  });
-});
-
-function buildShareText() {
-  const lines = [
-    "🛒 LISTA DO SÍTIO",
-    "Réveillon • 31/12 a 02/01 • 8 pessoas",
-    ""
-  ];
-
-  categories.forEach(category => {
-    const categoryItems = items.filter(item => item.category === category);
-    if (!categoryItems.length) return;
-
-    lines.push("📌 " + category);
-    categoryItems.forEach(item => {
-      lines.push(`${item.done ? "☑️" : "⬜"} ${item.name} — ${item.qty}`);
-    });
-    lines.push("");
-  });
-
-  return lines.join("\n");
-}
-
-async function shareList() {
-  const text = buildShareText();
-
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: "Lista do Sítio", text });
+      $("addForm").reset();
+      toast("Produto adicionado à lista compartilhada!");
+      await loadData();
     } catch (error) {
-      if (error.name !== "AbortError") {
-        window.open(
-          "https://wa.me/?text=" + encodeURIComponent(text),
-          "_blank"
-        );
-      }
+      toast("Erro ao adicionar: " + error.message);
+    } finally {
+      $("addBtn").disabled = false;
     }
-  } else {
-    window.open(
-      "https://wa.me/?text=" + encodeURIComponent(text),
-      "_blank"
-    );
   }
-}
 
-async function copyList() {
-  const text = buildShareText();
+  async function toggleItem(id, purchased) {
+    const { error } = await db
+      .from("sitio_items")
+      .update({ purchased })
+      .eq("id", id);
 
-  try {
-    await navigator.clipboard.writeText(text);
-    alert("Lista copiada! Agora você pode colar onde quiser.");
-  } catch (error) {
-    const area = document.createElement("textarea");
-    area.value = text;
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
-    alert("Lista copiada!");
+    if (error) {
+      toast("Erro ao atualizar produto: " + error.message);
+      await loadData();
+      return;
+    }
+
+    const item = items.find(i => i.id === id);
+    if (item) item.purchased = purchased;
+    render();
   }
-}
 
-function resetChecks() {
-  if (!confirm("Deseja desmarcar todos os itens comprados?")) return;
+  function editItem(id) {
+    const item = items.find(i => i.id === id);
+    if (!item) return;
 
-  items.forEach(item => item.done = false);
-  saveItems();
-  render();
-}
+    editingId = id;
 
-refreshCategorySelects();
-render();
+    $("editName").value = item.name;
+    $("editQuantity").value = item.quantity || "";
+
+    updateCategorySelects();
+    $("editCategory").value = item.category;
+
+    $("editModal").classList.add("show");
+  }
+
+  function closeEdit() {
+    editingId = null;
+    $("editModal").classList.remove("show");
+  }
+
+  async function saveEdit(event) {
+    event.preventDefault();
+
+    const name = $("editName").value.trim();
+    const quantity = $("editQuantity").value.trim();
+    const category = $("editCategory").value;
+
+    if (!name || !category || !editingId) return;
+
+    const { error } = await db
+      .from("sitio_items")
+      .update({ name, quantity, category })
+      .eq("id", editingId);
+
+    if (error) {
+      toast("Erro ao salvar: " + error.message);
+      return;
+    }
+
+    closeEdit();
+    await loadData();
+    toast("Produto atualizado para todos!");
+  }
+
+  async function deleteItem(id) {
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+
+    if (!confirm(`Deseja excluir "${item.name}" da lista de todos?`)) return;
+
+    const { error } = await db
+      .from("sitio_items")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      toast("Erro ao excluir: " + error.message);
+      return;
+    }
+
+    await loadData();
+    toast("Produto excluído.");
+  }
+
+  async function resetList() {
+    if (!confirm("Deseja desmarcar todos os produtos para todos os participantes?")) return;
+
+    const { error } = await db
+      .from("sitio_items")
+      .update({ purchased: false })
+      .eq("purchased", true);
+
+    if (error) {
+      toast("Erro ao redefinir: " + error.message);
+      return;
+    }
+
+    await loadData();
+    toast("Todos os produtos foram desmarcados.");
+  }
+
+  function buildShareText() {
+    let text = "🛒 LISTA DO SÍTIO\nRéveillon • 31/12 a 02/01 • 8 pessoas\n\n";
+
+    categories.forEach(category => {
+      const group = items.filter(item => item.category === category.name);
+      if (!group.length) return;
+
+      text += `*${category.name}*\n`;
+
+      group.forEach(item => {
+        text += `${item.purchased ? "☑" : "☐"} ${item.name}`;
+        if (item.quantity) text += ` – ${item.quantity}`;
+        text += "\n";
+      });
+
+      text += "\n";
+    });
+
+    return text;
+  }
+
+  async function shareList() {
+    const text = buildShareText();
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "Lista do Sítio", text });
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+        }
+      }
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    }
+  }
+
+  async function copyList() {
+    try {
+      await navigator.clipboard.writeText(buildShareText());
+      toast("Lista copiada!");
+    } catch {
+      toast("Não foi possível copiar automaticamente.");
+    }
+  }
+
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      currentFilter = button.dataset.filter;
+      render();
+    });
+  });
+
+  $("addForm").addEventListener("submit", addItem);
+  $("addCategoryBtn").addEventListener("click", addCategory);
+  $("editForm").addEventListener("submit", saveEdit);
+  $("cancelEdit").addEventListener("click", closeEdit);
+  $("editModal").addEventListener("click", event => {
+    if (event.target === $("editModal")) closeEdit();
+  });
+  $("resetBtn").addEventListener("click", resetList);
+  $("shareBtn").addEventListener("click", shareList);
+  $("copyBtn").addEventListener("click", copyList);
+
+  initializeList();
 </script>
 </body>
 </html>
